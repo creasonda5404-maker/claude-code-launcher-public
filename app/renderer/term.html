@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self';">
+<link rel="stylesheet" href="vendor/xterm.css">
+<title>Claude Code</title>
+<style>
+  :root{ --bg:#0E0E12; --bar:#0F0F13; --accent:#FF6A3C; --fg:#E6E6EC; --line:#1E1E24; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; height:100%; background:var(--bg); overflow:hidden; }
+  #bar{
+    height:41px; display:flex; align-items:center; gap:10px; padding:0 14px;
+    background:var(--bar); color:#ECECEC; border-bottom:1px solid var(--line);
+    -webkit-app-region:drag; user-select:none;
+  }
+  #bar .dot{ width:9px; height:9px; border-radius:50%; background:var(--accent);
+             box-shadow:0 0 8px rgba(255,106,60,.7); }
+  #bar .title{ font:600 13px "Segoe UI",system-ui; letter-spacing:.3px; }
+  #bar .sub{ font:500 11px "Segoe UI"; color:#7d7d88; }
+  #bar .sp{ flex:1; }
+  #bar button{
+    -webkit-app-region:no-drag; background:#1A1A20; color:#CFCFD6;
+    border:1px solid #2A2A33; border-radius:7px; padding:5px 11px;
+    font:600 11px "Segoe UI"; cursor:pointer; transition:.12s;
+  }
+  #bar button:hover{ border-color:var(--accent); color:#fff; }
+  #bar .ctlpad{ width:142px; }     /* reserve space for the OS window controls overlay */
+  #wrap{ position:absolute; top:41px; left:0; right:0; bottom:0; padding:10px 12px; }
+  #term{ width:100%; height:100%; }
+  .xterm .xterm-viewport::-webkit-scrollbar{ width:9px; }
+  .xterm .xterm-viewport::-webkit-scrollbar-thumb{ background:#2a2a33; border-radius:9px; }
+</style>
+</head>
+<body>
+  <div id="bar">
+    <span class="dot"></span>
+    <span class="title">Claude Code</span>
+    <span class="sub">terminal</span>
+    <button id="btnNew" title="Start a fresh chat">New chat</button>
+    <button id="btnResume" title="Pick a past chat to resume">Resume</button>
+    <span class="sp"></span>
+    <span class="ctlpad"></span>
+  </div>
+  <div id="wrap"><div id="term"></div></div>
+  <script src="vendor/xterm.js"></script>
+  <script src="vendor/addon-fit.js"></script>
+  <script src="term.js"></script>
+</body>
+</html>

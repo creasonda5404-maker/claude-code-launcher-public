@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "TV Cursor Zoom",
+  "version": "1.2",
+  "description": "Mouse-wheel zoom on TradingView charts goes toward your cursor (time and price), like zooming into a picture.",
+  "content_scripts": [
+    {
+      "matches": ["https://*.tradingview.com/chart/*"],
+      "js": ["zoom.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

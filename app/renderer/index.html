@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'">
+<title>Claude Code</title>
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/ibm-plex-sans/index.css">
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/jetbrains-mono/index.css">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header id="tabstrip" class="tabstrip drag">
+  <button id="sideToggle" class="icon-btn nodrag" title="Show / hide chat list (Ctrl+B)" aria-label="Toggle chat list"></button>
+  <img src="../assets/clawd.png" class="strip-logo" alt="">
+  <div id="tabs" class="tabs nodrag"></div>
+  <button id="newTabBtn" class="icon-btn nodrag" title="New tab (Ctrl+T)" aria-label="New tab"></button>
+  <div class="drag-space"></div>
+  <button id="soundBtn" class="pill nodrag">Sound</button>
+  <button id="phoneBtn" class="pill nodrag" title="Continue this chat on your phone (QR code)">Phone</button>
+  <button id="copyChatBtn" class="pill nodrag" title="Copy every message and reply in this chat">Copy chat</button>
+  <button id="terminalBtn" class="pill nodrag" title="Continue this chat in a terminal with Remote Control on (phone / claude.ai)">Terminal + phone</button>
+</header>
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-top">
+      <span class="brand">Claude Code</span>
+    </div>
+    <button id="newChat" class="new-chat"><span>&#x270E;</span> New chat</button>
+    <div class="search-wrap"><input id="search" placeholder="Search chats" spellcheck="false"></div>
+    <nav id="history"></nav>
+    <div class="side-foot">
+      <div id="status" class="status"></div>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="scroller">
+      <div id="empty" class="empty">
+        <img src="../assets/clawd.png" alt="">
+        <h1>What can I help with?</h1>
+        <p class="sub">Claude Code on your subscription &middot; admin &middot; no permission prompts</p>
+      </div>
+      <div id="messages"></div>
+    </section>
+
+    <footer id="composerWrap">
+      <div class="composer">
+        <div id="slashPop" class="slash-pop hidden"></div>
+        <div id="quoteBar" class="quote-bar hidden"></div>
+        <div id="attachBar" class="attach-bar hidden"></div>
+        <input id="attachFile" type="file" multiple hidden>
+        <textarea id="input" rows="1" placeholder="Message Claude Code  ( / for commands )" spellcheck="true"></textarea>
+        <div class="composer-bar">
+          <button id="attachBtn" class="icon-btn nodrag" title="Add files or images (or paste / drag them in)" aria-label="Add files"></button>
+          <label class="chip" title="Model">
+            <span class="chip-k">Model</span>
+            <select id="model">
+              <option value="">Default &mdash; Opus 5.5</option>
+              <optgroup label="Fable (most capable)">
+                <option value="claude-fable-5-2">Fable 5.2 &mdash; newest, strongest reasoning</option>
+                <option value="claude-fable-5-1">Fable 5.1</option>
+                <option value="claude-fable-5">Fable 5</option>
+              </optgroup>
+              <optgroup label="Opus (smart all-rounder)">
+                <option value="claude-opus-5-5">Opus 5.5 &mdash; latest Opus</option>
+                <option value="claude-opus-5">Opus 5</option>
+                <option value="claude-opus-4-8">Opus 4.8</option>
+                <option value="claude-opus-4-7">Opus 4.7</option>
+                <option value="claude-opus-4-6">Opus 4.6</option>
+              </optgroup>
+              <optgroup label="Sonnet (fast + capable)">
+                <option value="claude-sonnet-5-5">Sonnet 5.5 &mdash; latest Sonnet</option>
+                <option value="claude-sonnet-5">Sonnet 5</option>
+                <option value="claude-sonnet-4-6">Sonnet 4.6</option>
+              </optgroup>
+              <optgroup label="Haiku (fastest, lightest)">
+                <option value="claude-haiku-5-5">Haiku 5.5 &mdash; latest Haiku</option>
+                <option value="claude-haiku-4-5">Haiku 4.5 (no effort setting)</option>
+              </optgroup>
+            </select>
+          </label>
+          <label class="chip" title="Effort: how hard Claude thinks before answering">
+            <span class="chip-k">Effort</span>
+            <select id="effort">
+              <option value="" id="effortDefault">Default</option>
+              <option value="low">Low &mdash; quick, light thinking</option>
+              <option value="medium">Medium &mdash; balanced</option>
+              <option value="high">High &mdash; thinks it through</option>
+              <option value="xhigh">Extra high &mdash; best for coding / big tasks</option>
+              <option value="max">Max &mdash; deepest, slowest</option>
+            </select>
+          </label>
+          <span id="liveModel" class="live-model" title="The model actually answering in this chat"></span>
+          <span class="spacer"></span>
+          <button id="micBtn" class="icon-btn nodrag" title="Voice typing: click and talk, click again to stop" aria-label="Voice typing"></button>
+          <button id="sendBtn" class="send" title="Send (Enter)" aria-label="Send"></button>
+          <button id="stopBtn" class="send stop hidden" title="Stop Claude (send a message to continue)" aria-label="Stop"></button>
+        </div>
+      </div>
+      <div class="hint">Enter to send &middot; Shift+Enter for a new line &middot; Claude can run commands on this PC without asking.</div>
+    </footer>
+  </main>
+</div>
+<script src="../node_modules/marked/lib/marked.umd.js"></script>
+<script src="../node_modules/dompurify/dist/purify.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
